@@ -1,0 +1,51 @@
+# configs/default.yaml
+# ============================================================
+# Default configuration for CMB Framework
+# Matches the experimental setup described in the paper.
+# ============================================================
+
+model:
+  text_model_name: "distilbert-base-uncased"   # DistilBERT text encoder
+  audio_input_dim: 40                           # MFCC coefficients
+  visual_input_dim: 512                         # OpenFace / Inception features
+  embed_dim: 256                                # d — shared embedding dimension
+  num_heads: 4                                  # h — attention heads
+  num_classes: 3                                # POS / BND / NEG
+  task: "classification"
+  modality_dropout_p: 0.2                       # p — modality dropout rate (Eq. 18)
+  dropout: 0.1
+
+training:
+  lr: 1.0e-4                                    # Adam learning rate
+  beta1: 0.9                                    # Adam β₁
+  beta2: 0.999                                  # Adam β₂
+  weight_decay: 1.0e-5
+  batch_size: 16
+  epochs: 30
+  patience: 5                                   # Early stopping patience
+  num_runs: 5                                   # Independent runs for stability
+  label_smoothing: 0.0
+
+data:
+  max_text_len: 128
+  max_audio_len: 300
+  max_visual_len: 150
+  num_workers: 4
+
+evaluation:
+  alpha: 0.8                                    # CER α weighting
+  pos_threshold: 0.70                           # Confidence threshold for POS
+  neg_threshold: 0.70                           # Confidence threshold for NEG
+  average: "macro"                              # F1 averaging strategy
+
+sensitivity:
+  # Optimal values from sensitivity analysis (Sections 6.2.1-6.2.4)
+  theta: 0.8    # utility pursuit coefficient ϑ
+  mu: 0.4       # risk aversion coefficient μ
+  delta: 0.4    # risk preference coefficient δ
+  rho: 0.05     # measurement error coefficient ρ
+
+paths:
+  checkpoint_dir: "checkpoints"
+  results_dir: "results"
+  logs_dir: "logs"
